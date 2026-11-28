@@ -58,7 +58,7 @@ const IMG_BASE = "Img/";
 //   1. PHIM HÀN QUỐC                            (1932 phim)
 //   2. NHẬT BẢN - ANIME                         (159 phim)
 //   3. NHẬT BẢN - PHIM LẺ / LIVE-ACTION         (1544 phim)
-//   4. PHIM MỸ                                  (61 phim)
+//   4. PHIM MỸ                                  (64 phim)
 //   5. KHÁC (chưa nhận diện được quốc gia - kiểm tra lại genres) (242 phim)
 // Trong mỗi nhóm: A-Z theo tên (phim nhiều phần dùng "group"),
 // các phần cùng 1 phim nằm sát nhau, giữ nguyên thứ tự bạn đã viết.
@@ -47350,7 +47350,7 @@ const fallbackMoviesList = [
     desc: "遠井さんは青春したい！『バカとスマホとロマンスと』",
   },
 
-  // ==================== 4. PHIM MỸ (61) ====================
+  // ==================== 4. PHIM MỸ (64) ====================
   {
     title: "Aztec Batman: Clash Of Empires",
     slug: "batman-aztec-de-che-huyet-chien",
@@ -47889,6 +47889,42 @@ const fallbackMoviesList = [
     poster: "https://phimimg.com/upload/vod/20251008-1/32f1b492140345307232bbc82d010826.jpg",
     banner: "https://phimimg.com/upload/vod/20251008-1/88abe31c5ef53c9a05a6fc81324aba6d.jpg",
     desc: "Bean",
+  },
+  {
+    title: "Dune",
+    slug: "hanh-tinh-cat",
+    country: "Mỹ",
+    type: "single",
+    year: 2021,
+    episodes: 1,
+    genres: "Khoa Học, Viễn Tưởng, Âm Nhạc, Mỹ",
+    poster: "https://phimimg.com/upload/vod/20230918-1/c457097a5a6ed3c81eabd9901b542bbb.jpg",
+    banner: "https://phimimg.com/upload/vod/20230918-1/8e17e494da77ad4161d26c078c9253ce.jpg",
+    desc: "Dune",
+  },
+  {
+    title: "Dune: Part Two",
+    slug: "hanh-tinh-cat-phan-hai",
+    country: "Mỹ",
+    type: "single",
+    year: 2024,
+    episodes: 1,
+    genres: "Hành Động, Phiêu Lưu, Khoa Học, Viễn Tưởng, Mỹ",
+    poster: "https://phimimg.com/upload/vod/20240303-1/e77a2a1a09e4600337f82cc28c21b5ee.jpg",
+    banner: "https://phimimg.com/upload/vod/20240303-1/f73ca2f939961f46e199680ca0e4dec5.jpg",
+    desc: "Dune: Part Two",
+  },
+  {
+    title: "Dune: Prophecy",
+    slug: "hanh-tinh-cat-loi-tien-tri",
+    country: "Mỹ",
+    type: "series",
+    year: 2024,
+    episodes: 6,
+    genres: "Khoa Học, Viễn Tưởng, Chính Kịch, Mỹ",
+    poster: "https://phimimg.com/upload/vod/20241118-1/f490c695998243e5586896a50a7b19ab.jpg",
+    banner: "https://phimimg.com/upload/vod/20241118-1/58ed7c8aadd9c6ee185b7875ce499a6b.jpg",
+    desc: "Dune: Prophecy",
   },
   {
     title: "Lego Batman: The Movie - DC Super Heroes Unite",
