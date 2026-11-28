@@ -44,7 +44,7 @@ test('incomplete, ongoing and unknown-total movies are still checked after six h
   }
 });
 test('episode sync arguments reject arbitrary URLs and invalid counts', () => {
-  assert.deepEqual(parseArgs(['--slug', 'one', '--slug', 'one', '--limit', '3', '--force', '--dry-run']), { slugs: ['one'], limit: 3, force: true, dryRun: true, help: false });
+  assert.deepEqual(parseArgs(['--slug', 'one', '--slug', 'one', '--limit', '3', '--force', '--all', '--dry-run']), { slugs: ['one'], limit: 3, force: true, all: true, dryRun: true, help: false });
   for (const args of [['--slug', 'https://bad'], ['--slug'], ['--limit', '0'], ['--limit', '3.5'], ['--other']]) assert.throws(() => parseArgs(args));
 });
 test('episode sync uses exact aliases, writes only sanitized snapshot and keeps source catalog unchanged', async t => {

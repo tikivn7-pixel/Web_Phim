@@ -22,8 +22,11 @@ Phiên bản tài nguyên `20261024a`. Cập nhật toàn bộ thư mục `Front
 ### Lấy tập mới từ KKPhim
 
 ```powershell
-# Kiểm tra toàn bộ phim có sẵn trong kho
+# Chỉ cập nhật phim đang chiếu hoặc còn thiếu tập theo dữ liệu đã biết
 npm run episodes:sync
+
+# Quét cả phim full và phim chưa rõ trạng thái
+npm run episodes:sync -- --all
 
 # Chỉ kiểm tra một phim, kể cả vừa kiểm tra trước đó
 npm run episodes:sync -- --slug 100-ngay-lua-doi --force

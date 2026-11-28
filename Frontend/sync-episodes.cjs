@@ -7,23 +7,25 @@ const Published = require('./published-episodes.js');
 const slugOK = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,249}$/.test(value) && !['constructor', 'prototype'].includes(value);
 const identityOK = value => typeof value === 'string' && value.trim() === value && value.length > 0 && value.length <= 500 && !/[\u0000-\u001f\u007f]/.test(value) && !['__proto__', 'constructor', 'prototype'].includes(value);
 const HELP = `Update episode observations for movies already in the catalog.
-Usage: npm run episodes:sync -- [--slug movie-slug] [--limit N] [--force] [--dry-run]
+Usage: npm run episodes:sync -- [--slug movie-slug] [--limit N] [--force] [--all] [--dry-run]
   --slug SLUG   Check one existing catalog slug (repeat to select several).
   --limit N     Check at most N eligible movies, in catalog order.
   --force       Recheck completed movies and checks from under 6 hours ago.
+  --all         Include full movies and those without known ongoing status.
   --dry-run     Fetch and report results without writing any file.
   --help        Print this help.
-Default: all existing KKPhim movies, concurrency 2, 12-second timeout, one retry.
-Completed movies with all expected episodes available are skipped on later runs.
+Default: known incomplete movies only, concurrency 2, 12-second timeout, one retry.
+Use --all to scan every movie, including completed and unknown-status titles.
 Writes Frontend/data/episode-snapshots.json and lightweight episode-summary.json.
 No video is downloaded. Pages fetch only the summary, without episode names.
 Ctrl+C stops new requests and saves successful observations before exit.`;
 function parseArgs(args) {
-  const result = { slugs: [], force: false, dryRun: false, help: false, limit: Infinity };
+  const result = { slugs: [], force: false, all: false, dryRun: false, help: false, limit: Infinity };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === '--help' || arg === '-h') result.help = true;
     else if (arg === '--force') result.force = true;
+    else if (arg === '--all') result.all = true;
     else if (arg === '--dry-run') result.dryRun = true;
     else if (arg === '--slug') { const slug = args[++i]; if (!identityOK(slug) || /^https?:/i.test(slug)) throw Error('--slug requires a valid catalog slug, not a URL.'); result.slugs.push(slug); }
     else if (arg === '--limit') { const value = args[++i]; if (!/^\d+$/.test(value || '') || Number(value) < 1 || Number(value) > 50000) throw Error('--limit must be an integer from 1 to 50000.'); result.limit = Number(value); }
@@ -32,6 +34,13 @@ function parseArgs(args) {
   result.slugs = [...new Set(result.slugs)]; return result;
 }
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+function isKnownIncomplete(movie, previous) {
+  const status = String(previous?.status || movie.status || '').toLowerCase();
+  const available = Number(previous?.available ?? movie.episodes);
+  const total = Number(previous?.total ?? movie.declaredTotalEpisodes ?? movie.episode_total);
+  if (Number.isFinite(total) && total > 0 && Number.isFinite(available) && available < total) return true;
+  return ['ongoing', 'continuing', 'releasing', 'airing'].includes(status);
+}
 async function syncUnlocked(options = {}, deps = {}) {
   const catalogPath = deps.catalogPath || path.join(__dirname, 'data/movies.json');
   const outputPath = deps.outputPath || path.join(__dirname, 'data/episode-snapshots.json');
@@ -49,10 +58,11 @@ async function syncUnlocked(options = {}, deps = {}) {
   if (wanted.size && eligible.length !== wanted.size) throw Error('One or more selected movies do not use a supported KKPhim source.');
   const queue = eligible.filter(movie => {
     const previous = state.movies[movie.slug];
-    if (options.force || !previous || previous.sourceSlug !== (movie.apiSlug || movie.slug)) return true;
+    if (options.force || options.all || !previous || previous.sourceSlug !== (movie.apiSlug || movie.slug)) return true;
     if (previous.status === 'completed' && previous.total > 0 && previous.available >= previous.total) return false;
     return now() - previous.checkedAt >= 6 * 60 * 60 * 1000;
-  }).slice(0, options.limit || Infinity);
+  }).filter(movie => options.all || options.slugs?.length || options.force || isKnownIncomplete(movie, state.movies[movie.slug]))
+    .slice(0, options.limit || Infinity);
   const report = { selected: queue.length, checked: 0, succeeded: 0, failed: 0, changed: 0, stopped: !!deps.signalState?.stopped, failures: [] };
   const stopped = () => { if (deps.signalState?.stopped) report.stopped = true; return report.stopped; };
   let cursor = 0, writes = Promise.resolve(), dirty = false;
