@@ -1,7 +1,7 @@
 // Today's selection uses explicit catalog slugs; no title-prefix grouping.
 let currentHeroIndex = 0;
 let heroInterval = null;
-let heroPaused = false;
+let heroPaused = true;
 let heroHovered = false;
 
 const HERO_SELECTION = [
@@ -105,7 +105,6 @@ function initHeroSlider(preloadedMovies) {
   currentHeroIndex = 0;
   if (!hero.querySelector('.hero-pause')) {
     const pause = document.createElement('button'); pause.type = 'button'; pause.className = 'hero-pause';
-    heroPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const update = () => {
       pause.textContent = heroPaused ? '▶ Phát trình chiếu' : 'Ⅱ Tạm dừng';
       pause.setAttribute('aria-pressed', String(heroPaused));

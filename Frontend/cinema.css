@@ -116,9 +116,10 @@ a { text-underline-offset:4px; }
 @media(max-width:1000px) { #search-container,#wishlist-container{grid-template-columns:repeat(4,minmax(0,1fr));}.slider-section{padding-left:28px;padding-right:28px;}.site-footer{padding-left:28px;padding-right:28px;} }
 @media(max-width:650px) {
   .navbar { min-height:0;padding:11px 16px;gap:8px 12px; }
-  .navbar .logo { font-size:24px; }.navbar .mobile-menu-btn{font-size:23px;min-width:32px;}
-  .navbar .search-box{border-radius:9px;min-height:40px;}.navbar .search-box input,.navbar .search-box input:focus{font-size:12px;width:100%;}
-  .navbar .auth-btn { min-height:34px;font-size:10px;padding:7px 10px; }
+  .navbar .logo { font-size:24px; }.navbar .mobile-menu-btn{font-size:23px;min-width:44px;min-height:44px;}
+  .navbar .search-box{border-radius:9px;min-height:44px;}.navbar .search-box input,.navbar .search-box input:focus{font-size:16px;width:100%;}
+  .navbar .search-box .search-btn{min-width:44px;min-height:44px;}
+  .navbar .auth-btn { min-height:44px;font-size:12px;padding:8px 10px; }
   .slider-section { padding:22px 18px; }.slider-section h2{font-size:20px;letter-spacing:-.4px;}
   .movie-slider{gap:13px;padding-top:13px;}.movie-card{width:150px;min-width:150px;}
   .movie-card-link h4{font-size:12px;margin-top:9px;}.movie-card-meta{font-size:10px;}

@@ -84,7 +84,9 @@ function closeMobileMenu() {
   const wasOpen=document.body.classList.contains("menu-open");
   document.getElementById("mobile-sidebar")?.classList.remove("mobile-open");
   document.getElementById("sidebar-overlay")?.classList.remove("active");
-  document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+  const menuButton=document.getElementById("mobile-menu-btn");
+  menuButton?.setAttribute("aria-expanded", "false");
+  if(menuButton?.tagName==="BUTTON")menuButton.setAttribute("aria-label","Mở menu");
   document.body.classList.remove("menu-open");
   if(wasOpen)document.getElementById("mobile-menu-btn")?.focus();
 }
@@ -97,16 +99,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!countries.length) return;
     document.querySelectorAll('.country-menu .genre-grid').forEach(grid => {
       const entries = countries.map(country => {
-        const entry = document.createElement('span');
+        const entry = document.createElement('button');
+        entry.type = 'button';
         entry.textContent = country;
-        entry.setAttribute('role', 'button');
-        entry.tabIndex = 0;
         entry.addEventListener('click', () => filterByCountry(country));
-        entry.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault(); entry.click();
-          }
-        });
         return entry;
       });
       grid.replaceChildren(...entries);
@@ -147,8 +143,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (menuBtn && sidebar && overlay) {
     menuBtn.textContent = "☰";
-    menuBtn.setAttribute("role", "button");
-    menuBtn.setAttribute("tabindex", "0");
+    if(menuBtn.tagName!=="BUTTON"){
+      menuBtn.setAttribute("role", "button");
+      menuBtn.setAttribute("tabindex", "0");
+    }
     menuBtn.setAttribute("aria-label", "Mở menu");
     menuBtn.setAttribute("aria-controls", "mobile-sidebar");
     menuBtn.setAttribute("aria-expanded", "false");
@@ -157,8 +155,9 @@ document.addEventListener("DOMContentLoaded", () => {
       overlay.classList.toggle("active", open);
       document.body.classList.toggle("menu-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
     });
-    menuBtn.addEventListener("keydown", event => {
+    if(menuBtn.tagName!=="BUTTON")menuBtn.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); menuBtn.click(); }
     });
     overlay.addEventListener("click", closeMobileMenu);
@@ -171,11 +170,13 @@ document.addEventListener("DOMContentLoaded", () => {
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
     });
     sidebar.addEventListener("click", event => {
-      if (event.target.closest(".genre-grid span") || event.target.closest("li[onclick]")) closeMobileMenu();
+      if (event.target.closest(".genre-grid span, .genre-grid button, li[onclick], li > button[onclick]")) closeMobileMenu();
     });
     sidebar.querySelectorAll(".dropdown-toggle").forEach(toggle => {
-      toggle.setAttribute("role", "button");
-      toggle.setAttribute("tabindex", "0");
+      if(toggle.tagName!=="BUTTON"){
+        toggle.setAttribute("role", "button");
+        toggle.setAttribute("tabindex", "0");
+      }
       toggle.setAttribute("aria-expanded", "false");
       const activate = () => {
         const parent = toggle.closest(".dropdown");
@@ -183,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle.setAttribute("aria-expanded", String(open));
       };
       toggle.addEventListener("click", activate);
-      toggle.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); } });
+      if(toggle.tagName!=="BUTTON")toggle.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); } });
     });
   }
 });

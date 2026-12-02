@@ -72,11 +72,11 @@ button:focus-visible, select:focus-visible, [role="button"]:focus-visible { outl
   .navbar .logo { order:1; }
   .navbar .auth-area { order:2; margin-left:auto; }
   .navbar .auth-btn { min-height:44px; font-size:12px; padding:8px 10px; }
-  .navbar .search-box { order:5; width:100%; max-width:none; flex:1 0 100%; margin:0; }
+  .navbar .search-box { order:5; width:100%; max-width:100%; min-width:0; flex:1 1 100%; margin:0; }
   .navbar .search-box input { min-width:0; width:100%; font-size:16px; }
   .nav-links { overflow-y:auto; max-height:100dvh; }
   .nav-links li { max-width:100%; }
-  .nav-links .dropdown-toggle, .genre-grid span { display:block; padding:10px 4px; min-height:44px; }
+  .nav-links .dropdown-toggle, .genre-grid span, .genre-grid button { display:block; padding:10px 4px; min-height:44px; }
   .catalog-shortcuts { padding:16px 15px 0; gap:8px; }
   #search-year-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   #search-year-filter label, #search-year-filter select { width:100%; max-width:100%; min-width:0; }
@@ -236,6 +236,7 @@ button:focus-visible, select:focus-visible, [role="button"]:focus-visible { outl
 
 /* Khi hover vào thẻ Thể Loại hoặc bấm mở */
 .nav-links .dropdown:hover .dropdown-menu,
+.nav-links .dropdown:focus-within .dropdown-menu,
 .nav-links .dropdown.active .dropdown-menu {
   opacity: 1;
   visibility: visible;
@@ -243,6 +244,7 @@ button:focus-visible, select:focus-visible, [role="button"]:focus-visible { outl
 }
 
 .nav-links .dropdown:hover .dropdown-toggle i,
+.nav-links .dropdown:focus-within .dropdown-toggle i,
 .nav-links .dropdown.active .dropdown-toggle i {
   transform: rotate(180deg);
 }
@@ -269,6 +271,50 @@ button:focus-visible, select:focus-visible, [role="button"]:focus-visible { outl
 .genre-grid span:hover {
   color: #ffffff;
   transform: translateX(3px);
+}
+
+/* Home navigation actions use native controls with the existing menu styling. */
+.nav-links > li > button,
+.nav-links .dropdown-toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  color:inherit;
+  background:transparent;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.genre-grid button {
+  display:block;
+  min-width:0;
+  padding:0;
+  border:0;
+  color:#b3b3b3;
+  background:transparent;
+  font:inherit;
+  font-size:13px;
+  text-align:left;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.genre-grid button:hover { color:#fff; }
+.mobile-menu-btn {
+  padding:0;
+  border:0;
+  background:transparent;
+  font-family:inherit;
+}
+.navbar .mobile-menu-btn:focus-visible,
+.nav-links button:focus-visible,
+.genre-grid button:focus-visible,
+.search-box input:focus-visible {
+  outline:2px solid #ff738b;
+  outline-offset:3px;
 }
 
 /* Menu Quốc Gia: gọn hơn menu Thể Loại (2 cột) - chỉ áp dụng trên desktop,

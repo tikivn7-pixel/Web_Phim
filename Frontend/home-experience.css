@@ -13,7 +13,6 @@
 .cinema-home .hero-banner::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 86% 70%,rgba(163,47,61,.19),transparent 58%); }
 .cinema-home .hero-content { width:48%; max-width:620px; margin:0; z-index:3; }
 .hero-kicker { display:flex; align-items:center; gap:9px; color:#d2c9d0; font-size:10px; font-weight:700; letter-spacing:2px; margin:0 0 22px; }
-.hero-live-dot { width:6px; height:6px; flex-shrink:0; border-radius:50%; background:var(--cinema-red,#f43f50); box-shadow:0 0 0 5px rgba(244,63,80,.13); }
 .cinema-home .hero-content h1 { margin:0 0 18px; font-size:clamp(30px,3.6vw,54px); font-weight:800; letter-spacing:-1.7px; line-height:1.12; text-wrap:balance; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
 .hero-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:0 0 16px; color:#d4d3dc; font-size:12px; }
 .hero-meta span+span::before { content:""; display:inline-block; width:3px; height:3px; background:#72717e; border-radius:50%; margin:0 12px 3px 0; }
@@ -201,6 +200,20 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .cinema-home .hero-banner,.hero-poster-choice,.home-topic-card,.home-collection-card,.cinema-home .hero-buttons .btn { transition:none; }
+}
+
+/* Keep the home composition inside the viewport at intermediate and phone widths. */
+.cinema-home .home-stage,
+.cinema-home .home-stage > *,
+.cinema-home .home-stage .hero-banner,
+.cinema-home .hero-content { min-width:0; }
+.cinema-home .hero-content p { width:100%; overflow-wrap:anywhere; }
+@media(max-width:850px) {
+  .cinema-home .home-stage .hero-banner { background-size:auto 56%; background-position:center 4%; background-repeat:no-repeat; }
+  .cinema-home .home-stage .hero-overlay { background:linear-gradient(180deg,#0b0b0f35 0%,#0b0b0f85 38%,#0b0b0feF 67%,#0b0b0f 100%); }
+  .cinema-home .home-stage .hero-visual { height:230px; max-width:100%; overflow:hidden; }
+  .cinema-home .hero-featured-posters { width:min(100%,330px); }
+  .cinema-home .hero-orbit { max-width:100%; }
 }
 
 .cinema-home .hero-poster-choice.tv-nav-focus { position:absolute; }

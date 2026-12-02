@@ -29,9 +29,13 @@
       const uncertainWatching = loaded.warnings.some(key => ["continue_watching_list", "movie_journal_v1"].includes(key));
       const uncertain = { favorites: loaded.warnings.includes("my_wishlist"), watching: uncertainWatching, lists: loaded.warnings.includes("movie_lists_v1") };
       for (const key of ["favorites", "watching", "lists"]) document.getElementById("session-" + key).textContent = uncertain[key] ? "—" : state[key];
+      document.querySelector(".session-numbers")?.setAttribute("aria-busy", "false");
       showNotice(loaded.warnings.length ? "Một phần dữ liệu cá nhân chưa đọc được. Mở Thư viện để kiểm tra." : "");
       showEmpty(uncertainWatching);
       if (uncertainWatching) state.resume = null;
+      mount.classList.remove("session-loading");
+      mount.setAttribute("aria-busy", "false");
+      mount.removeAttribute("role");
       mount.replaceChildren(); mount.hidden = !state.resume; empty.hidden = !!state.resume;
       if (!state.resume) return;
       const item = state.resume, link = document.createElement("a"); link.href = HomeSession.watchURL(item); link.className = "session-resume-link";
@@ -45,7 +49,10 @@
     } catch (_) {
       if (token !== revision) return;
       for (const key of ["favorites", "watching", "lists"]) document.getElementById("session-" + key).textContent = "—";
+      document.querySelector(".session-numbers")?.setAttribute("aria-busy", "false");
       showNotice("Chưa truy cập được dữ liệu cá nhân trên trình duyệt này.");
+      mount.setAttribute("aria-busy", "false");
+      mount.removeAttribute("role");
       showEmpty(true); empty.hidden = false; mount.replaceChildren(); mount.hidden = true;
     }
   }
