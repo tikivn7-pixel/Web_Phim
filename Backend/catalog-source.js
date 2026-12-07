@@ -58,7 +58,7 @@ const IMG_BASE = "Img/";
 //   1. PHIM HÀN QUỐC                            (1932 phim)
 //   2. NHẬT BẢN - ANIME                         (159 phim)
 //   3. NHẬT BẢN - PHIM LẺ / LIVE-ACTION         (1544 phim)
-//   4. PHIM MỸ                                  (64 phim)
+//   4. PHIM MỸ                                  (67 phim)
 //   5. KHÁC (chưa nhận diện được quốc gia - kiểm tra lại genres) (242 phim)
 // Trong mỗi nhóm: A-Z theo tên (phim nhiều phần dùng "group"),
 // các phần cùng 1 phim nằm sát nhau, giữ nguyên thứ tự bạn đã viết.
@@ -47350,7 +47350,7 @@ const fallbackMoviesList = [
     desc: "遠井さんは青春したい！『バカとスマホとロマンスと』",
   },
 
-  // ==================== 4. PHIM MỸ (64) ====================
+  // ==================== 4. PHIM MỸ (67) ====================
   {
     title: "Aztec Batman: Clash Of Empires",
     slug: "batman-aztec-de-che-huyet-chien",
@@ -47976,6 +47976,30 @@ const fallbackMoviesList = [
     partName: "DC Batman: Family Matters",
   },
   {
+    title: "Maze Runner: The Death Cure",
+    slug: "giai-ma-me-cung-loi-thoat-tu-than",
+    country: "Mỹ",
+    type: "single",
+    year: 2018,
+    episodes: 1,
+    genres: "Khoa Học, Hành Động, Phiêu Lưu, Tâm Lý, Mỹ",
+    poster: "https://phimimg.com/upload/vod/20231018-1/c2bd6c6ac75214a9cbe8f10f5f096b9c.jpg",
+    banner: "https://phimimg.com/upload/vod/20231018-1/1f54b0765348f6eca77763e468b1adb5.jpg",
+    desc: "Maze Runner: The Death Cure",
+  },
+  {
+    title: "Maze Runner: The Scorch Trials",
+    slug: "giai-ma-me-cung-thu-nghiem-dat-chay",
+    country: "Mỹ",
+    type: "single",
+    year: 2015,
+    episodes: 1,
+    genres: "Khoa Học, Hành Động, Tâm Lý, Phiêu Lưu, Mỹ",
+    poster: "https://phimimg.com/upload/vod/20231019-1/f25a6d394db3adaab62df710049bfe9a.jpg",
+    banner: "https://phimimg.com/upload/vod/20231019-1/e233f22f766d40a4444220460d1997a2.jpg",
+    desc: "Maze Runner: The Scorch Trials",
+  },
+  {
     title: "Mr. Bean's Holiday",
     slug: "ky-nghi-cua-mr-bean",
     country: "Mỹ",
@@ -48232,6 +48256,18 @@ const fallbackMoviesList = [
     banner:
       "https://phimimg.com/upload/vod/20231023-1/59272e776cb42561111ac7882e2b28fe.jpg",
     desc: "The Lego Batman Movie",
+  },
+  {
+    title: "The Maze Runner",
+    slug: "giai-ma-me-cung",
+    country: "Anh",
+    type: "single",
+    year: 2014,
+    episodes: 1,
+    genres: "Bí Ẩn, Hành Động, Khoa Học, Tâm Lý, Viễn Tưởng, Anh, Mỹ",
+    poster: "https://phimimg.com/uploads/movies/20260720/giai-ma-me-cung-poster.webp",
+    banner: "https://phimimg.com/uploads/movies/20260720/giai-ma-me-cung-thumb.webp",
+    desc: "The Maze Runner",
   },
   {
     title: "The Odyssey",
