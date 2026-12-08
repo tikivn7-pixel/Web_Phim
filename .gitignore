@@ -12,3 +12,6 @@ Backend/.hub-data-*/
 Desktop/.electron-runtime/
 
 unslop-anything/
+Backend/data/ml-100k/
+Backend/data/ml-100k.zip
+Frontend/data/movielens.json

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gợi ý phim · MovieLens 100K</title><link rel="stylesheet" href="movielens.css?__release=de4e781a1dce8639"><script defer src="movielens-cf.js?__release=de4e781a1dce8639"></script><script defer src="movielens.js?__release=de4e781a1dce8639"></script><meta name="lauphim-release" content="de4e781a1dce86397d7f28fb7cc4baf9a188713c0ea0b8afbab87bb8921a9c26" data-published-at="2026-12-08T04:10:36.519Z">
+</head>
+<body><main>
+<a href="index.html">← LauPhim</a>
+<h1>Gợi ý phim bằng lọc cộng tác</h1>
+<p>MovieLens 100K · 100.000 đánh giá · 943 người dùng · 1.682 phim</p>
+<p>Hệ thống tìm những người có cách chấm điểm giống bạn để dự đoán phim bạn sẽ thích. Mã phim MovieLens độc lập với danh mục xem phim LauPhim.</p>
+<p id="status" role="status">Đang tải dữ liệu…</p>
+<fieldset disabled id="controls"><legend>Hồ sơ đánh giá</legend>
+<label for="profile">Chọn người dùng</label> <select id="profile"><option value="">Tự chấm điểm</option></select>
+<p id="profile-info"></p>
+<label for="search">Tìm phim để chấm 1–5 sao (ít nhất 3 phim, nên chấm 10 phim)</label>
+<input id="search" type="search" placeholder="Toy Story, Star Wars…">
+<label for="stars">Lọc điểm đánh giá thật</label><select id="stars"><option value="0">Tất cả mức điểm</option><option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option></select>
+<p id="ratings-info" role="status"></p>
+<div id="ratings"></div><button id="recommend" type="button">Gợi ý phim</button>
+</fieldset>
+<h2>Phim được gợi ý · Pearson (User-based CF)</h2><p>MovieLens cung cấp điểm đánh giá thật, không có sẵn danh sách gợi ý. Kết quả Pearson có thể khác mô hình SVD trong tài liệu minh họa.</p><p id="explanation"></p><div id="results"></div>
+<details><summary>Phương pháp tính</summary><p>User-based Collaborative Filtering: Pearson trên tối thiểu 3 phim cùng chấm, giảm trọng số bằng n/(n+10), lấy tối đa 40 hàng xóm tương quan dương. Điểm dự đoán = trung bình điểm của bạn + trung bình có trọng số độ lệch điểm của hàng xóm. Chỉ đề xuất phim có ít nhất 3 hàng xóm chấm và loại phim bạn đã đánh giá. Điểm dự đoán giới hạn trong [1,5]; đây không phải điểm IMDb.</p></details>
+<p>Nguồn: <a href="https://grouplens.org/datasets/movielens/100k/">GroupLens — MovieLens 100K</a>. Harper &amp; Konstan (2015), The MovieLens Datasets: History and Context, DOI: 10.1145/2827872.</p>
+</main></body></html>

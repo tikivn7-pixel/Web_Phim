@@ -1,5 +1,7 @@
 {
   "scripts": {
+    "movielens:import": "node scripts/import-movielens.cjs",
+    "test:movielens": "node --test Frontend/movielens-cf.test.cjs",
     "push": "node scripts/git-push.cjs",
     "catalog:build": "node Frontend/build-catalog.js",
     "episodes:sync": "node Frontend/sync-episodes.cjs",
